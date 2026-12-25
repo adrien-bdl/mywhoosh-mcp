@@ -90,7 +90,7 @@ Choose this repo if you want an assistant to answer questions such as "how did m
 ## Install
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/adrien-bdl/mywhoosh-mcp.git
 cd mywhoosh-mcp
 npm install
 npm run library
