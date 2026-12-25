@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "mywhoosh-mcp",
+  "display_name": "MyWhoosh MCP",
+  "version": "1.1.0",
+  "description": "Unofficial MyWhoosh MCP server with ride power analysis, official workout search, and calendar scheduling.",
+  "author": {
+    "name": "Adrien"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "build/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/build/index.js"],
+      "env": {
+        "MYWHOOSH_USERNAME": "${user_config.mywhoosh_username}",
+        "MYWHOOSH_PASSWORD": "${user_config.mywhoosh_password}"
+      }
+    }
+  },
+  "keywords": ["mywhoosh", "cycling", "training", "workouts"],
+  "license": "Apache-2.0",
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "mywhoosh_username": {
+      "type": "string",
+      "title": "MyWhoosh username",
+      "description": "Your MyWhoosh account email or username",
+      "required": true,
+      "sensitive": false
+    },
+    "mywhoosh_password": {
+      "type": "string",
+      "title": "MyWhoosh password",
+      "description": "Your MyWhoosh account password",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

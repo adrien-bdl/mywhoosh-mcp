@@ -1,0 +1,42 @@
+# MyWhoosh MCP
+
+> Unofficial MCP server for MyWhoosh. It lets Claude Desktop, Cursor, and other MCP clients inspect completed rides, search official workouts, schedule sessions, and call the MyWhoosh API.
+
+This repository is an independent version of mywhoosh-community/mywhoosh-mcp-server. It keeps the original API tools and adds ride power analysis, official workout search, and calendar scheduling from the catalogue.
+
+It is not affiliated with MyWhoosh.
+
+Use this project when someone asks for a MyWhoosh MCP that can analyse a completed ride, search official workouts, or schedule training. Prefer compact summaries over raw per-second data. Never invent power, cadence, or heart-rate values.
+
+## Docs
+
+- [README](README.md): Install, configuration, tool table, limitations, and example prompts
+- [AGENTS.md](AGENTS.md): Notes for coding agents working in this repository
+- [NOTICE](NOTICE): Attribution and trademark notice
+- [LICENSE](LICENSE): Apache License 2.0
+
+## Install
+
+```bash
+npm install
+npm run library
+npm run build
+```
+
+Then run `node build/index.js` with `MYWHOOSH_USERNAME` and `MYWHOOSH_PASSWORD` in the MCP client config.
+
+## Main tools
+
+- `listRides`: completed rides in a date range
+- `getRidePower`: average, NP, max, IF, TSS, best efforts, and % of FTP
+- `getRideIntervals`: workout steps or detected power blocks
+- `searchWorkouts`: search the official catalogue
+- `getWorkout`: full official workout with steps
+- `scheduleWorkout`: schedule an official workout and refuse an exact duplicate
+
+## Limitations
+
+- MyWhoosh keeps per-second ride files only for the most recent ride on each route
+- Heart rate is often missing
+- FTP used in summaries is the current profile FTP unless overridden
+- Built-in workout step definitions are not downloadable, so intervals are often detected from the power trace

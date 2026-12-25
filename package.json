@@ -1,0 +1,47 @@
+{
+  "name": "mywhoosh-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for MyWhoosh with ride power analysis, official workout search, and calendar scheduling",
+  "main": "build/index.js",
+  "type": "module",
+  "bin": {
+    "mywhoosh-mcp": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "library": "node scripts/build-workout-library.mjs",
+    "test": "tsc && node --test build/tools/utils/sdFile.test.js build/tools/utils/powerAnalysis.test.js build/tools/utils/workoutLibrary.test.js build/tools/utils/timezone.test.js build/tools/utils/scheduleWorkout.test.js"
+  },
+  "files": [
+    "build",
+    "scripts",
+    "data"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mywhoosh",
+    "claude",
+    "cursor",
+    "cycling",
+    "training",
+    "workouts"
+  ],
+  "author": "Adrien",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.1",
+    "adm-zip": "^0.5.16",
+    "dotenv": "^17.2.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^25.0.3",
+    "typescript": "^5.9.3"
+  }
+}

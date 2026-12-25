@@ -1,0 +1,6 @@
+{
+  "_comment": "Public CDN zips of MyWhoosh's official workout library (no login). Ported from alexan/mywhoosh-mcp-server (Apache-2.0). If MyWhoosh publishes a newer zip, update the URL here and run npm run library. Original field names in getGameTitleData: MyWhooshWorkoutsZipURL, MyWhooshWorkoutsZipURLRunning, MyWhooshWorkoutsZipURLRowing.",
+  "cycling": "https://prod-cdn-assets.mywhoosh.com/images/O1lUfPzhWGD7cVvXCoMUsmsFmQfya9Amec6buBXX.zip",
+  "running": "https://prod-cdn-assets.mywhoosh.com/images/TKKOzwazoIUQX3Cqdp9e9vj44sQbMIXVyleXj5WJ.zip",
+  "rowing": "https://prod-cdn-assets.mywhoosh.com/images/TGT2TqTnU4nFNGn2bri9y9TIHZ5XNJqS8IPw1PI8.zip"
+}
